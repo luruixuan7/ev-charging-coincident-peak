@@ -1,0 +1,29 @@
+model,family,cluster_id,underestimation_percent
+Seasonal Naive,seasonal,C01,56.48
+Seasonal Naive,seasonal,C02,56.48
+Seasonal Naive,seasonal,C03,48.15
+Seasonal Naive,seasonal,C04,49.07
+Seasonal Naive,seasonal,C05,55.56
+Seasonal Naive,seasonal,C06,50.0
+Seasonal Naive,seasonal,C07,47.22
+Ridge,linear,C01,55.56
+Ridge,linear,C02,55.56
+Ridge,linear,C03,75.93
+Ridge,linear,C04,61.11
+Ridge,linear,C05,59.26
+Ridge,linear,C06,58.33
+Ridge,linear,C07,61.11
+HistGradientBoosting,tree,C01,53.7
+HistGradientBoosting,tree,C02,80.56
+HistGradientBoosting,tree,C03,94.44
+HistGradientBoosting,tree,C04,65.74
+HistGradientBoosting,tree,C05,50.0
+HistGradientBoosting,tree,C06,58.33
+HistGradientBoosting,tree,C07,72.22
+MLP,neural,C01,45.37
+MLP,neural,C02,78.7
+MLP,neural,C03,61.11
+MLP,neural,C04,77.78
+MLP,neural,C05,41.67
+MLP,neural,C06,50.0
+MLP,neural,C07,54.63

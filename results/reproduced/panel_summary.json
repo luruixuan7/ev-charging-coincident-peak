@@ -1,0 +1,21 @@
+{
+  "clusters": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07"
+  ],
+  "days": 365,
+  "date_min": "2025-09-01",
+  "date_max": "2026-08-31",
+  "total_energy_kwh": 21242760.075,
+  "raw_window_energy_kwh": 21242760.074999996,
+  "release_energy_kwh": 21243841.768999998,
+  "release_rows": 243856,
+  "window_rows": 243829,
+  "stations_with_orders": 53,
+  "convention": "absent station-hour = zero energy; explicit reindex(fill_value=0); validated"
+}

@@ -1,0 +1,50 @@
+model,family,cluster_id,n_test_days,underestimation_percent,wape_percent
+Seasonal Naive,seasonal,C01,73,56.16,34.38
+Seasonal Naive,seasonal,C02,73,61.64,31.82
+Seasonal Naive,seasonal,C03,73,50.68,27.28
+Seasonal Naive,seasonal,C04,73,47.95,35.35
+Seasonal Naive,seasonal,C05,73,56.16,35.84
+Seasonal Naive,seasonal,C06,73,47.95,35.22
+Seasonal Naive,seasonal,C07,73,50.68,42.41
+Ridge,linear,C01,73,57.53,64.01
+Ridge,linear,C02,73,52.05,38.09
+Ridge,linear,C03,73,68.49,50.73
+Ridge,linear,C04,73,73.97,48.92
+Ridge,linear,C05,73,50.68,44.15
+Ridge,linear,C06,73,39.73,40.84
+Ridge,linear,C07,73,84.93,60.9
+HistGradientBoosting,tree,C01,73,64.38,39.01
+HistGradientBoosting,tree,C02,73,87.67,31.39
+HistGradientBoosting,tree,C03,73,100.0,39.52
+HistGradientBoosting,tree,C04,73,90.41,30.36
+HistGradientBoosting,tree,C05,73,56.16,33.2
+HistGradientBoosting,tree,C06,73,13.7,38.08
+HistGradientBoosting,tree,C07,73,89.04,43.58
+DLinear,deep,C01,73,89.04,43.65
+DLinear,deep,C02,73,69.86,31.38
+DLinear,deep,C03,73,90.41,37.25
+DLinear,deep,C04,73,69.86,32.43
+DLinear,deep,C05,73,67.12,30.8
+DLinear,deep,C06,73,34.25,31.46
+DLinear,deep,C07,73,84.93,40.28
+PatchTST,transformer,C01,73,64.38,40.25
+PatchTST,transformer,C02,73,80.82,32.11
+PatchTST,transformer,C03,73,100.0,39.93
+PatchTST,transformer,C04,73,73.97,30.72
+PatchTST,transformer,C05,73,47.95,29.83
+PatchTST,transformer,C06,73,10.96,33.21
+PatchTST,transformer,C07,73,90.41,40.34
+Chronos-2,pretrained,C01,73,72.6,27.13
+Chronos-2,pretrained,C02,73,60.27,23.38
+Chronos-2,pretrained,C03,73,72.6,20.15
+Chronos-2,pretrained,C04,73,69.86,26.17
+Chronos-2,pretrained,C05,73,67.12,26.64
+Chronos-2,pretrained,C06,73,61.64,25.75
+Chronos-2,pretrained,C07,73,71.23,31.45
+TimesFM 2.5,pretrained,C01,73,63.01,27.15
+TimesFM 2.5,pretrained,C02,73,65.75,23.74
+TimesFM 2.5,pretrained,C03,73,64.38,20.08
+TimesFM 2.5,pretrained,C04,73,65.75,26.21
+TimesFM 2.5,pretrained,C05,73,63.01,27.26
+TimesFM 2.5,pretrained,C06,73,67.12,26.23
+TimesFM 2.5,pretrained,C07,73,67.12,31.4

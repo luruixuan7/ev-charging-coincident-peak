@@ -1,0 +1,8 @@
+model,family,underestimation_percent,wape_percent
+Seasonal Naive,seasonal,53.03,34.62
+Ridge,linear,61.06,49.66
+TimesFM 2.5,pretrained,65.17,26.01
+PatchTST,transformer,66.93,35.2
+Chronos-2,pretrained,67.91,25.81
+HistGradientBoosting,tree,71.62,36.45
+DLinear,deep,72.21,35.32

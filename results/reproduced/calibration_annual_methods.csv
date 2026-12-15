@@ -1,0 +1,6 @@
+method,under_pct_mean,n_clusters
+ACI,12.13,7
+Direct Q90,34.44,7
+EnbPI,20.35,7
+Peak-targeted CQR,5.68,7
+Vanilla hourly CQR -> peak,33.86,7

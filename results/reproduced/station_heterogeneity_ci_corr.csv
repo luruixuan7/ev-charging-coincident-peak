@@ -1,0 +1,8 @@
+metric,corr_with_ci
+n_stations,-0.6786911811032433
+pairwise_weekly_corr,0.28986263451684025
+pairwise_daily_active_corr,0.17426725677457275
+peak_hour_agreement,0.862309773868804
+peak_hour_sd,-0.3173858614991247
+hhi_station_energy,0.39957600445334884
+n_station_days,-0.6819544995430702

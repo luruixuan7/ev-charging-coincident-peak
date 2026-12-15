@@ -1,0 +1,78 @@
+method,cluster,under_pct
+ACI,C01,18.75
+ACI,C02,18.75
+ACI,C03,6.25
+ACI,C04,18.75
+ACI,C05,6.25
+ACI,C06,12.5
+ACI,C07,0.0
+Direct Q90,C01,43.75
+Direct Q90,C02,37.5
+Direct Q90,C03,25.0
+Direct Q90,C04,25.0
+Direct Q90,C05,12.5
+Direct Q90,C06,12.5
+Direct Q90,C07,31.25
+EnbPI,C01,25.0
+EnbPI,C02,12.5
+EnbPI,C03,12.5
+EnbPI,C04,18.75
+EnbPI,C05,12.5
+EnbPI,C06,18.75
+EnbPI,C07,6.25
+OS-ACI,C01,18.75
+OS-ACI,C02,12.5
+OS-ACI,C03,6.25
+OS-ACI,C04,12.5
+OS-ACI,C05,6.25
+OS-ACI,C06,6.25
+OS-ACI,C07,6.25
+OS-CQR,C01,25.0
+OS-CQR,C02,12.5
+OS-CQR,C03,12.5
+OS-CQR,C04,12.5
+OS-CQR,C05,6.25
+OS-CQR,C06,12.5
+OS-CQR,C07,6.25
+OS-CQR+sync,C01,25.0
+OS-CQR+sync,C02,12.5
+OS-CQR+sync,C03,12.5
+OS-CQR+sync,C04,12.5
+OS-CQR+sync,C05,6.25
+OS-CQR+sync,C06,12.5
+OS-CQR+sync,C07,6.25
+Peak-targeted CQR,C01,12.5
+Peak-targeted CQR,C02,12.5
+Peak-targeted CQR,C03,12.5
+Peak-targeted CQR,C04,6.25
+Peak-targeted CQR,C05,6.25
+Peak-targeted CQR,C06,12.5
+Peak-targeted CQR,C07,0.0
+Peak-targeted CQR+sync,C01,12.5
+Peak-targeted CQR+sync,C02,12.5
+Peak-targeted CQR+sync,C03,12.5
+Peak-targeted CQR+sync,C04,6.25
+Peak-targeted CQR+sync,C05,6.25
+Peak-targeted CQR+sync,C06,0.0
+Peak-targeted CQR+sync,C07,0.0
+SA-ACQR,C01,18.75
+SA-ACQR,C02,12.5
+SA-ACQR,C03,6.25
+SA-ACQR,C04,12.5
+SA-ACQR,C05,6.25
+SA-ACQR,C06,6.25
+SA-ACQR,C07,6.25
+"Split conformal (HGB, local)",C01,18.75
+"Split conformal (HGB, local)",C02,12.5
+"Split conformal (HGB, local)",C03,12.5
+"Split conformal (HGB, local)",C04,6.25
+"Split conformal (HGB, local)",C05,6.25
+"Split conformal (HGB, local)",C06,18.75
+"Split conformal (HGB, local)",C07,6.25
+Vanilla hourly CQR -> peak,C01,37.5
+Vanilla hourly CQR -> peak,C02,31.25
+Vanilla hourly CQR -> peak,C03,31.25
+Vanilla hourly CQR -> peak,C04,31.25
+Vanilla hourly CQR -> peak,C05,12.5
+Vanilla hourly CQR -> peak,C06,12.5
+Vanilla hourly CQR -> peak,C07,25.0

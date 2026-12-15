@@ -1,0 +1,31 @@
+dataset,model,windows,peak_underestimation_percent
+acn_caltech,Seasonal Naive,147,49.65986394557823
+acn_caltech,Ridge,147,45.57823129251701
+acn_caltech,HistGradientBoosting,147,54.421768707483
+acn_jpl,Seasonal Naive,147,49.65986394557823
+acn_jpl,Ridge,147,25.170068027210885
+acn_jpl,HistGradientBoosting,147,35.374149659863946
+boulder,Seasonal Naive,147,44.89795918367347
+boulder,Ridge,147,61.904761904761905
+boulder,HistGradientBoosting,147,56.4625850340136
+jiaxing,Seasonal Naive,147,50.34013605442177
+jiaxing,Ridge,147,63.26530612244898
+jiaxing,HistGradientBoosting,147,87.75510204081633
+norway,Seasonal Naive,147,45.57823129251701
+norway,Ridge,147,54.421768707483
+norway,HistGradientBoosting,147,65.3061224489796
+palo_alto,Seasonal Naive,147,45.57823129251701
+palo_alto,Ridge,147,45.57823129251701
+palo_alto,HistGradientBoosting,147,50.34013605442177
+perth,Seasonal Naive,146,32.19178082191781
+perth,Ridge,146,43.15068493150685
+perth,HistGradientBoosting,146,45.20547945205479
+sap_labs,Seasonal Naive,146,48.63013698630137
+sap_labs,Ridge,146,35.61643835616438
+sap_labs,HistGradientBoosting,146,58.21917808219178
+slimpark,Seasonal Naive,146,50.0
+slimpark,Ridge,146,49.31506849315068
+slimpark,HistGradientBoosting,146,54.109589041095894
+utrecht,Seasonal Naive,146,43.83561643835616
+utrecht,Ridge,146,55.47945205479452
+utrecht,HistGradientBoosting,146,53.42465753424658

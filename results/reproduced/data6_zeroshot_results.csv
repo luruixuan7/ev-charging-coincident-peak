@@ -1,0 +1,21 @@
+dataset,model,windows,peak_underestimation_percent
+acn_caltech,Chronos-2,147,75.51
+acn_jpl,Chronos-2,147,54.42
+boulder,Chronos-2,147,78.91
+jiaxing,Chronos-2,147,82.31
+norway,Chronos-2,147,87.07
+palo_alto,Chronos-2,147,58.5
+perth,Chronos-2,146,77.4
+sap_labs,Chronos-2,146,63.7
+slimpark,Chronos-2,146,58.22
+utrecht,Chronos-2,146,41.78
+acn_caltech,TimesFM 2.5,147,76.87
+acn_jpl,TimesFM 2.5,147,58.5
+boulder,TimesFM 2.5,147,91.16
+jiaxing,TimesFM 2.5,147,85.03
+norway,TimesFM 2.5,147,83.67
+palo_alto,TimesFM 2.5,147,68.71
+perth,TimesFM 2.5,146,57.53
+sap_labs,TimesFM 2.5,146,52.05
+slimpark,TimesFM 2.5,146,69.18
+utrecht,TimesFM 2.5,146,53.42

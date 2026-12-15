@@ -1,0 +1,35 @@
+{
+  "release": {
+    "date_min": "2025-08-30",
+    "date_max": "2026-08-31",
+    "hourly_rows": 243856,
+    "daily_rows": 17860,
+    "stations_listed": 56,
+    "stations_with_orders": 53,
+    "clusters": 7,
+    "orders": 809920,
+    "energy_kwh": 21243841.769
+  },
+  "analysis_window": {
+    "start": "2025-09-01",
+    "end": "2026-08-31",
+    "days": 365,
+    "hourly_rows": 243829,
+    "daily_rows": 17845,
+    "orders": 809883,
+    "energy_kwh": 21242760.075
+  },
+  "excluded_edge_days": {
+    "2025-08-30": 32.550000000000004,
+    "2025-08-31": 1049.1439999999998
+  },
+  "convention": "released aggregates contain only station-hours/days with at least one order; an absent station-day means zero energy. Complete panels use an explicit reindex(fill_value=0) and are validated (no NaN, complete grid, energy identity).",
+  "checks": {
+    "hourly_vs_daily_energy_identity": true,
+    "analysis_window_energy_identity": true,
+    "cluster_hour_panel_complete": true,
+    "station_hour_panel_complete": true,
+    "no_cluster_day_without_any_record": true,
+    "all_energy_positive_in_release": true
+  }
+}

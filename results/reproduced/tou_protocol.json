@@ -1,0 +1,16 @@
+{
+  "transitions": [
+    "2025-10-01",
+    "2025-12-01",
+    "2026-02-01",
+    "2026-07-01"
+  ],
+  "price_window_days": 45,
+  "outcome_window_days": 21,
+  "pooled_elasticity": -1.9391228960660707,
+  "pooled_se": 0.03917952294151287,
+  "pooled_elasticity_median_dose": -1.77619778377367,
+  "pooled_se_median_dose": 0.03625524857974034,
+  "n_permutations": 199,
+  "rng_seed": 20261211
+}

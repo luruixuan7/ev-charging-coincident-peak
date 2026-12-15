@@ -1,0 +1,4 @@
+base_model,under_pct_mean
+DLinear,20.74
+HistGradientBoosting,22.7
+PatchTST,15.66

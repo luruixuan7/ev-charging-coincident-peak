@@ -1,0 +1,38 @@
+{
+  "context_length_hours": 168,
+  "horizon_hours": 24,
+  "days_total": 365,
+  "date_start": "2025-09-01",
+  "date_end": "2026-08-31",
+  "fit_days": [
+    7,
+    229
+  ],
+  "val_days": [
+    230,
+    255
+  ],
+  "cal_days": [
+    256,
+    291
+  ],
+  "test_days": [
+    292,
+    364
+  ],
+  "n_test_days": 73,
+  "normalisation": "z-score by days 0..255 mean/std",
+  "torch_seeds": [
+    11,
+    22,
+    33
+  ],
+  "torch_loss": "MSE",
+  "torch_epochs_max": 100,
+  "torch_patience": 10,
+  "torch_lr": 0.001,
+  "torch_batch": 64,
+  "chronos_checkpoint": "amazon/chronos-2 (median q0.5, zero-shot)",
+  "timesfm_checkpoint": "google/timesfm-2.5-200m-pytorch (mean, zero-shot)",
+  "underestimation_definition": "forecast daily peak < actual daily peak"
+}
