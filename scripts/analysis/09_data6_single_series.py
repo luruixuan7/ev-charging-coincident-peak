@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """09 Data6 public single-series validation with local CPU models.
 
-Protocol:
+Protocol (same as remote r04, so the pretrained models can be merged):
   * last 20% of days = evaluation block, consecutive non-overlapping 24-hour
     windows; context = previous 168 hours; z-normalised by the first 80%;
   * peak underestimation: forecast daily max < actual daily max;

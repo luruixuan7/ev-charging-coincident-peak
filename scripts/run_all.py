@@ -26,6 +26,12 @@ SCRIPTS = [
     "analysis/13_activity_intensity.py",
     "analysis/14_sync_adaptive_conformal.py",
     "analysis/17_twosided_interval_diagnostics.py",
+    "analysis/18_calibration_dependence.py",
+    "analysis/19_tou_missing_sensitivity.py",
+    "analysis/20_model_peak_metrics.py",
+    "analysis/21_load_shift_boundary.py",
+    "analysis/22_multi_station_proxy.py",
+    "analysis/23_rank_rule_sensitivity.py",
 ]
 
 for s in SCRIPTS:

@@ -17,7 +17,7 @@ N_BOOT = 5000
 panel = D.build_cluster_hour_panel()
 dm = D.cluster_day_metrics(panel)
 
-# ---- daily metrics ----
+# ---- daily metrics (figure-compatible schema) ----
 daily = dm[["cluster", "date", "season", "day_type", "coincident_index",
             "cluster_peak_kwh", "station_peak_sum_kwh", "diversity_saving",
             "peak_hour", "daily_energy_kwh"]].rename(columns={"cluster": "cluster_id"}).copy()
@@ -78,7 +78,7 @@ for c, g in daily.groupby("cluster_id"):
 boot = pd.DataFrame(boot_rows)
 D.save_csv(boot, "annual_peak_bootstrap_ci.csv")
 
-# ---- valley-price energy share (descriptive, TOU valley hours) ----
+# ---- valley-price energy share (descriptive, manuscript's TOU valley hours) ----
 vrows = []
 valley = set(D.TOU_VALLEY_HOURS)
 for (c, season), g in panel.groupby(["cluster", "season"]):

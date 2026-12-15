@@ -1,41 +1,58 @@
 # EV Charging Coincident-Peak Analysis
 
-Analysis code, input data, and result files for the EV charging coincident-peak study.
+Code, processed results, figures and supplementary material for the study
+**"Coincident Peaks in Public EV Charging: Measurement, Forecast Undercoverage,
+and Calibration for Capacity Risk"**.
 
-## Contents
+Repository: https://github.com/luruixuan7/ev-charging-coincident-peak
 
-- `scripts/analysis`: analysis scripts
-- `scripts/lib/data.py`: reads the released aggregate tables, builds cluster-hour and station-day panels, applies the missing-value convention, and checks panel completeness
-- `scripts/run_all.py`: runs the analysis scripts in order
-- `datasets`: de-identified aggregate input data (not included in this release)
-- `results/reproduced`: result tables and data files
+## What is included
 
-## Analysis scripts
+- `scripts/analysis`: the analysis pipeline (01–04, 06–14, 17–23);
+- `scripts/lib/data.py`: reads the released aggregate tables, builds the
+  cluster-hour and station-day panels, and applies the missing-value rules;
+- `scripts/remote`: provenance scripts for the seven-model comparison and the
+  public-series benchmarks (frozen forecast artifacts are in
+  `results/reproduced`);
+- `scripts/figures`: scripts for the four core figures;
+- `results/reproduced`: result tables, JSON protocols and frozen forecast
+  artifacts;
+- `figures/core` and `figures/supplementary`: the four main figures and
+  S1–S12;
+- `paper/main.pdf` and `paper/supplementary_material.pdf`: the revised
+  manuscript and supplementary material;
+- `REPRODUCIBILITY.md`: table/figure-to-script-to-output map and commands.
 
-All scripts below are in `scripts/analysis/`.
-
-- `01_data_audit.py`: checks date coverage, station and cluster coverage, order and energy totals, and consistency between the hourly and daily tables.
-- `02_common_factor.py`: computes weekly principal components, station-level R², pairwise weekly correlations, and the rank-one null residual-correlation test; also reports the 48-station robustness sample.
-- `03_coincident_peak.py`: computes within-cluster coincidence, peak-hour agreement, diversity saving, valley-price energy share, and the aggregation premium from summing station peaks, with bootstrap confidence intervals.
-- `04_capacity_benchmark.py`: weekly seasonal-naive capacity benchmark; reports the peak underprediction rate and gap distribution.
-- `06_conformal_calibration.py`: compares direct quantile, EnbPI, ACI, CQR, peak-targeted CQR, and split conformal calibration, including a rolling-origin check.
-- `07_load_shifting.py`: energy-conserving load shifting; computes peak reductions for different shift fractions and time offsets.
-- `08_jiaxing_external.py`: Jiaxing external validation: common-factor analysis, single-station holdout tests, and peak calibration.
-- `09_data6_single_series.py`: daily peak forecasting on 10 public single series using seasonal naive, Ridge, and HistGradientBoosting, with underprediction checks.
-- `10_tou_response.py`: TOU dose-response design: station-hour dose, two-way fixed effects, event study, lead placebo, randomization test, and median-dose robustness.
-- `11_station_heterogeneity.py`: within-cluster station heterogeneity, single-station holdout tests, and the relation between weekly correlation and coincidence.
-- `12_utilisation_comovement.py`: compares station load co-movement on high- and low-utilisation days to test whether stations divert load when busy.
-- `13_activity_intensity.py`: builds station-day activity intensity, active vehicle count, effective price, temporal flexibility, and valley energy share.
-- `14_sync_adaptive_conformal.py`: implements SA-ACQR, one-sided adaptive conformal quantile regression with trailing 7-day synchronisation features; includes static and rolling protocols, ablations, pinball loss, and margin.
-- `17_twosided_interval_diagnostics.py`: builds central two-sided intervals for peak-targeted CQR and split conformal, reporting coverage, width, WIS and, for split conformal, CRPS; this is a separate diagnostic from the one-sided calibration comparison.
+The de-identified aggregate input data are **not included in this release**.
+Place the released tables under `datasets/` to reproduce the full pipeline.
+The scripts document the expected inputs; the repository currently supports
+reproduction from the frozen forecast files and processed panels.
 
 ## Running
 
-Requires Python 3.9 or newer with numpy, pandas, and scikit-learn. From the repository root:
+Requires Python 3.9 or newer with `numpy`, `pandas`, `scikit-learn`, `scipy`
+and `matplotlib`. From the repository root:
 
-    python scripts/run_all.py
+```bash
+python scripts/run_all.py
+```
 
-Results are written to `results/reproduced`. The de-identified aggregate
-input data are not included in this release; place the released tables under
-`datasets/` to reproduce the full pipeline. The analysis scripts and processed
-result files are available in this repository.
+Results are written to `results/reproduced`.
+
+The seven-model comparison uses frozen forecast archives
+(`forecasts_trained.npz`, `forecasts_zeroshot.npz`). The remote provenance
+scripts are included, but the model checkpoints themselves are external
+resources: Chronos-2 (`amazon/chronos-2`, median q0.5, zero-shot) and TimesFM
+2.5 (`google/timesfm-2.5-200m-pytorch`, mean, zero-shot). DLinear and PatchTST
+use seeds 11/22/33 with MSE loss and early stopping; HistGradientBoosting uses
+300 iterations, learning rate 0.05, 31 leaves and seed 0. The exact model
+checkpoints and package versions are recorded in
+`results/reproduced/forecast_protocol.json` and the remote scripts.
+
+## Data availability
+
+The analysis scripts, processed result files, figures and supplementary
+material are available in this repository. The de-identified aggregate input
+data are not included in the current release. The data are required to rerun
+some raw-input analyses; the frozen forecast and processed panels are included
+for verification of the reported results.

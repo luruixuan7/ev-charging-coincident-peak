@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """06 Conformal calibration comparisons (sklearn-based, local CPU).
 
-Unified calendar split:
+Unified calendar split shared with the remote forecast comparison:
     fit   days   7..229   (223 days)
     val   days 230..255   (26 days, torch early stopping only)
     cal   days 256..291   (36 days, conformal calibration)
@@ -13,7 +13,7 @@ Target: cluster daily peak.  Methods:
   * EnbPI (30 bootstrap HistGBDT point models + residual quantile)
   * ACI (median HistGBDT + adaptive conformal alpha)
   * Split conformal on point-model hourly forecasts (HGB / DLinear / PatchTST
-    forecasts come from forecasts_trained.npz)
+    forecasts come from the frozen GPU artifact forecasts_trained.npz)
   * Rolling-origin check: 140-day train + 20-day calibration, re-estimated
     every 7th day from day 256 (112 cases; Direct Q90 vs Peak-targeted CQR)
     with the same HistGBDT iteration count (300) as the static split.
@@ -184,7 +184,7 @@ for c in clusters:
                      "margin_kwh": float((up_peak - y_peak).mean())})
 annual_rows += van_rows
 
-# ---- 6) Split conformal on point-model forecasts ----
+# ---- 6) Split conformal on point-model forecasts (from remote r02) ----
 split_rows = []
 fc_path = D.OUT / "forecasts_trained.npz"
 if fc_path.exists():
@@ -209,7 +209,7 @@ else:
     print("WARNING: forecasts_trained.npz not found - skipping split conformal")
 
 # ---- 7) Rolling-origin check: 140-day train + 20-day calibration ----
-# Evaluation days follow the protocol: every 7th day of the
+# Evaluation days follow the manuscript protocol: every 7th day of the
 # out-of-sample block starting at day 256 -> 16 days x 7 clusters = 112 cases.
 ROLL_DAYS = np.arange(256, 365, 7)
 roll_rows = []

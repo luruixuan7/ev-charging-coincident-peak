@@ -122,7 +122,24 @@ def two_way_ols(sub, cols):
     return beta, np.sqrt(np.diag(V))
 
 
-rows, ev_rows = [], []
+def two_way_ols_v(sub, cols):
+    """Same as two_way_ols, also returning the cluster-robust covariance."""
+    g1, n1 = sub["_sh"].to_numpy(), int(sub["_sh"].max()) + 1
+    g2, n2 = sub["_sd"].to_numpy(), int(sub["_sd"].max()) + 1
+    y = demean2(sub["y"].to_numpy(), g1, n1, g2, n2)
+    X = np.asarray(cols, dtype=float)
+    if X.ndim == 1:
+        X = X[:, None]
+    Xt = np.column_stack([demean2(X[:, j], g1, n1, g2, n2) for j in range(X.shape[1])])
+    XtX_inv = np.linalg.pinv(Xt.T @ Xt)
+    beta = XtX_inv @ (Xt.T @ y)
+    e = y - Xt @ beta
+    sc = pd.DataFrame(Xt * e[:, None]).groupby(sub["date"].to_numpy()).sum().to_numpy()
+    V = XtX_inv @ (sc.T @ sc) @ XtX_inv
+    return beta, np.sqrt(np.diag(V)), V
+
+
+rows, ev_rows, lead_tests = [], [], []
 for T in transitions:
     sub, n_sh, n_sd, undef = prepare(T)
     d = sub["dose"].to_numpy()
@@ -136,13 +153,18 @@ for T in transitions:
     bu, seu = two_way_ols(sub, np.column_stack([np.clip(d, 0, None) * post,
                                                 np.clip(d, None, 0) * post]))
 
-    # dynamic event study: relative week bins -3..+2, all included
+    # dynamic event study: omitted base week -1; leads are -3 and -2
+    from scipy.stats import chi2 as _chi2
     bins = np.floor((sub["date"] - T).dt.days.to_numpy() / 7).astype(int)
-    Xev = np.column_stack([d * (bins == w) for w in (-3, -2, -1, 0, 1, 2)])
-    bev, sev = two_way_ols(sub, Xev)
-    for w, bb, ss in zip((-3, -2, -1, 0, 1, 2), bev, sev):
+    ev_weeks = (-3, -2, 0, 1, 2)
+    Xev = np.column_stack([d * (bins == w) for w in ev_weeks])
+    bev, sev, Vev = two_way_ols_v(sub, Xev)
+    for w, bb, ss in zip(ev_weeks, bev, sev):
         ev_rows.append({"transition": str(T.date()), "week_bin": int(w),
-                        "beta": float(bb), "se": float(ss)})
+                        "base_week": -1, "beta": float(bb), "se": float(ss)})
+    wald = float(bev[:2] @ np.linalg.pinv(Vev[:2, :2]) @ bev[:2])
+    lead_tests.append({"transition": str(T.date()), "chi2": wald,
+                       "df": 2, "p": float(_chi2.sf(wald, 2))})
 
     # lead placebo: same dose, fake transition 21 days earlier, pre-period only
     win_pl = pd.date_range(T - pd.Timedelta(days=2 * OUT_W), T - pd.Timedelta(days=1))
@@ -192,6 +214,7 @@ beta_med_pool = float(np.sum(w_m * med["beta_median"].to_numpy()) / np.sum(w_m))
 se_med_pool = float(1.0 / np.sqrt(np.sum(w_m)))
 ev = pd.DataFrame(ev_rows)
 D.save_csv(ev, "tou_event_study.csv")
+D.save_csv(pd.DataFrame(lead_tests), "tou_lead_tests.csv")
 
 w = 1.0 / tr["se"].to_numpy() ** 2
 beta_pool = float(np.sum(w * tr["beta"].to_numpy()) / np.sum(w))
@@ -231,7 +254,8 @@ for T in transitions:
         stats[it] = float(Dp @ y / (Dp @ Dp))
     per_perm[str(T.date())] = {"observed": float(b_obs), "se": float(se_obs),
                                "perm_mean": float(stats.mean()), "perm_sd": float(stats.std()),
-                               "perm_p_two_sided": float(np.mean(np.abs(stats) >= abs(b_obs)))}
+                               "perm_p_two_sided": float((1 + np.sum(np.abs(stats) >= abs(b_obs))) / (N_PERM + 1)),
+                               "perm_count_ge_obs": int(np.sum(np.abs(stats) >= abs(b_obs)))}
     print(str(T.date()), "randomisation:", per_perm[str(T.date())])
 
 rand = pd.DataFrame([{"transition": k, **v} for k, v in per_perm.items()])
