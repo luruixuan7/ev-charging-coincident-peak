@@ -32,6 +32,7 @@ SCRIPTS = [
     "analysis/21_load_shift_boundary.py",
     "analysis/22_multi_station_proxy.py",
     "analysis/23_rank_rule_sensitivity.py",
+    "analysis/24_official_tou_schedule.py",
 ]
 
 for s in SCRIPTS:

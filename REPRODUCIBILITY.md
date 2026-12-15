@@ -13,14 +13,15 @@ and figure checks be verified without a GPU.
 |---|---|---|---|
 | Table 1 | `scripts/analysis/01_data_audit.py` | primary aggregates | `data_audit.json`, `data_station_coverage.csv` |
 | Table 2, Fig. 1 | `scripts/analysis/02_common_factor.py`, `03_coincident_peak.py`, `11_station_heterogeneity.py` | primary daily/hourly aggregates | `common_factor_pc1.csv`, `aggregation_premium.csv`, `station_heterogeneity.csv` |
-| Table 3, Fig. 2 | `scripts/analysis/10_tou_response.py`, `19_tou_missing_sensitivity.py` | primary hourly aggregate + observed fees | `tou_transitions.csv`, `tou_event_study.csv`, `tou_lead_tests.csv`, `tou_missing_sensitivity.csv` |
+| Table 3, Fig. 2 | `scripts/analysis/24_official_tou_schedule.py`; validation in `10`, `19`, supplement S3 | official Anhui schedule + primary hourly aggregate | `official_tou_transition_effects.csv`, `official_station_event_study.csv`, `official_schedule_price_validation.csv` |
 | Table 4, Fig. 3a | `scripts/analysis/20_model_peak_metrics.py`; `scripts/remote/r02_forecast_models.py` | `forecasts_trained.npz`, `forecasts_zeroshot.npz` | `model_peak_metrics.csv`, `model_peak_metrics_by_cluster.csv` |
 | Table 5 | `scripts/analysis/14_sync_adaptive_conformal.py`, `18_calibration_dependence.py` | primary hourly aggregate, frozen forecasts | `sync_acqr_static_summary.csv`, `sync_acqr_rolling_summary.csv`, `calibration_dependence_summary.csv` |
 | Table 6 | `scripts/analysis/18_calibration_dependence.py` | `sync_acqr_*_cases.csv` | `calibration_dependence_by_cluster.csv` |
 | Table 7 | `scripts/analysis/17_twosided_interval_diagnostics.py` | primary hourly aggregate | `twosided_interval_diagnostics_summary.csv` |
 | Table 8, Fig. 4a | `scripts/analysis/04_capacity_benchmark.py`, `07_load_shifting.py` | primary hourly aggregate | `capacity_weekly_naive_summary.csv`, `policy_counterfactual_summary.csv` |
 | Table 9 | `scripts/analysis/21_load_shift_boundary.py` | primary hourly aggregate | `load_shift_boundary_summary.csv` |
-| Supplement S1–S12; Tables S1–S2 | `scripts/analysis/08`, `09`, `11`, `12`, `13`, `19`, `23`; `scripts/figures` | primary + external aggregates | `supplementary/` source PDFs and `paper/supplementary_material.pdf` |
+| Table 10, direct cluster-day effects | `scripts/analysis/24_official_tou_schedule.py` | official Anhui schedule + primary hourly aggregate | `official_cluster_transition_effects.csv`, `official_cluster_event_study.csv` |
+| Supplement S1–S12; Tables S1–S3 | `scripts/analysis/08`, `09`, `11`, `12`, `13`, `19`, `23`; `scripts/figures` | primary + external aggregates | `supplementary/` source PDFs and `paper/supplementary_material.pdf` |
 | Multi-station proxies (text) | `scripts/analysis/22_multi_station_proxy.py` | primary station-hour/day aggregates | `primary_multi_station_holdout.csv` |
 
 ## Main model checks
@@ -53,7 +54,7 @@ not a checkpoint-free training pipeline.
 python scripts/run_all.py
 ```
 
-The run order is 01–04, 06–14, 17–23. It requires the aggregate datasets under
+The run order is 01–04, 06–14, 17–24. It requires the aggregate datasets under
 `datasets/` and the frozen forecast archives already present in
 `results/reproduced`. The primary-data analyses are CPU-only; the remote model
 comparison is documented separately and requires a GPU environment.

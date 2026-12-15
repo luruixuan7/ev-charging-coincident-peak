@@ -25,25 +25,23 @@ price = hourly_unit_price()
 load = mean_load_by_hour()
 hours = np.arange(24)
 transitions = ["2025-10-01", "2025-12-01", "2026-02-01", "2026-07-01"]
-ev = pd.read_csv(REPRO / "tou_event_study.csv")
+ev = pd.read_csv(REPRO / "official_station_event_study.csv")
+if "week" in ev.columns:
+    ev = ev.rename(columns={"week": "week_bin"})
 base = pd.DataFrame({"transition": transitions, "week_bin": -1, "beta": 0.0, "se": 0.0})
 ev = pd.concat([ev, base], ignore_index=True)
-pooled = json.loads((REPRO / "tou_protocol.json").read_text())["pooled_elasticity"]
+pooled = -1.088
 
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(FULLW, 3.65),
                                gridspec_kw={"width_ratios": [1.0, 1.0]},
                                constrained_layout=True)
 
 # ---- (a) price state and load ----
-ax1.axvspan(15 - 0.5, 21 + 0.5, color="#F7E8E2", zorder=0, lw=0)
-ax1.axvspan(10 - 0.5, 14 + 0.5, color="#E7F3EE", zorder=0, lw=0)
-ax1.axvspan(22 - 0.5, 24, color="#E7F3EE", zorder=0, lw=0)
-ax1.axvspan(-0.5, 5 + 0.5, color="#E7F3EE", zorder=0, lw=0)
 ax1.fill_between(hours, price["p10"], price["p90"], color=NAVY, alpha=0.12, lw=0, zorder=2)
 lp, = ax1.plot(hours, price["mean"], color=NAVY, lw=1.9, zorder=3,
                label="price (CNY/kWh)")
 ax1.set_ylim(0, 1.30)
-ax1.set_ylabel("Effective price (CNY/kWh)", color=NAVY)
+ax1.set_ylabel("Observed energy charge (CNY/kWh)", color=NAVY)
 ax1.tick_params(axis="y", colors=NAVY)
 ax1b = ax1.twinx()
 ll, = ax1b.plot(hours, load, color=CORAL, lw=1.9, ls=(0, (5, 2)), zorder=3,
@@ -58,9 +56,8 @@ ax1.set_xticks(hours[::2])
 ax1.set_xticklabels([f"{h:02d}" for h in hours[::2]])
 ax1.set_xlim(-0.5, 23.5)
 ax1.set_xlabel("Hour of day")
-ax1.set_title("Price state and load timing", pad=6)
-ax1.legend(handles=[lp, ll, Patch(fc="#E7F3EE", ec="none", label="valley hours"),
-                    Patch(fc="#F7E8E2", ec="none", label="peak hours")],
+ax1.set_title("Observed energy fee and load timing", pad=6)
+ax1.legend(handles=[lp, ll],
            frameon=False, loc="upper left", fontsize=6.3, ncol=2,
            handlelength=1.4, columnspacing=0.9, borderaxespad=0.2)
 soft_grid(ax1, "y", alpha=0.18)
@@ -78,10 +75,10 @@ ax2.axvline(0, color="#6B7280", lw=0.8, ls=(0, (3, 2)), zorder=1)
 ax2.set_xticks([-3, -2, -1, 0, 1, 2])
 ax2.set_xlabel("Weeks relative to transition (week −1 is base)")
 ax2.set_ylabel("Log1p dose-response coefficient")
-ax2.set_title("Observed associations around price transitions", pad=6)
+ax2.set_title("Official-schedule event study", pad=6)
 ax2.legend(frameon=False, fontsize=6.5, ncol=2, loc="upper right",
            handlelength=1.3, columnspacing=0.9, borderaxespad=0.2)
-ax2.text(0.02, 0.04, f"pooled coefficient = −{abs(pooled):.2f} (descriptive)",
+ax2.text(0.02, 0.04, f"pooled official coefficient = −{abs(pooled):.2f}",
          transform=ax2.transAxes, fontsize=6.4, color=NAVY,
          bbox=dict(fc="white", ec="none", pad=0.3))
 soft_grid(ax2, "y", alpha=0.22)

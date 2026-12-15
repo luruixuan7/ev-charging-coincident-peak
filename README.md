@@ -8,7 +8,7 @@ Repository: https://github.com/luruixuan7/ev-charging-coincident-peak
 
 ## What is included
 
-- `scripts/analysis`: the analysis pipeline (01–04, 06–14, 17–23);
+- `scripts/analysis`: the analysis pipeline (01–04, 06–14, 17–24);
 - `scripts/lib/data.py`: reads the released aggregate tables, builds the
   cluster-hour and station-day panels, and applies the missing-value rules;
 - `scripts/remote`: provenance scripts for the seven-model comparison and the
@@ -31,7 +31,9 @@ reproduction from the frozen forecast files and processed panels.
 ## Running
 
 Requires Python 3.9 or newer with `numpy`, `pandas`, `scikit-learn`, `scipy`
-and `matplotlib`. From the repository root:
+and `matplotlib`. The primary price analysis uses the official Anhui 2025
+peak--valley schedule; the release separates the regulated energy charge
+from the market-set charging-service fee. From the repository root:
 
 ```bash
 python scripts/run_all.py
