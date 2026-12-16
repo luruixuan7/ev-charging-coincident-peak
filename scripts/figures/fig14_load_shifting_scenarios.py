@@ -37,7 +37,7 @@ for i, c in enumerate(CLUSTER_ORDER):
                             alpha=0.16, lw=0, zorder=1)
     # annotate the 20% / 2-h headline value
     v20 = sub[(sub["offset_hours"] == 2) & (sub["fraction_shifted"] == 0.2)]["peak_reduction_percent"].mean()
-    ax.annotate(f"\u2212{v20:.1f}%", (20, v20), xytext=(23.5, v20 + 2.2),
+    ax.annotate(f"{v20:.1f}%", (20, v20), xytext=(23.5, v20 + 2.2),
                 fontsize=7.6, color=INK, fontweight="bold",
                 arrowprops=dict(arrowstyle="-", color="#999999", lw=0.7))
     ax.set_title(c, fontsize=8.4, color=INK, pad=1.0)

@@ -58,8 +58,9 @@ def hourly_unit_price():
 
 
 def mean_load_by_hour():
-    """Mean cluster-hour load (kWh) across all clusters, by hour."""
-    return (cluster_hourly().groupby("hour")["充电量kwh"].mean().reindex(range(24)))
+    """Mean cluster-hour energy (kWh) by hour on the complete zero-filled panel."""
+    z = np.load(REPRO / "cluster_hour_panel.npz", allow_pickle=True)
+    return pd.Series(z["values"].astype(float).mean(axis=(0, 1)), index=range(24))
 
 
 def pca_by_cluster(daily=None):

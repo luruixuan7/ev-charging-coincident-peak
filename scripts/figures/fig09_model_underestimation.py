@@ -61,7 +61,7 @@ for xi, (_, r) in zip(x, lc.iterrows()):
 ax2.set_xticks(x)
 ax2.set_xticklabels(lc["cluster"])
 ax2.set_xlabel("Held-out cluster")
-ax2.set_ylabel("Peak underestimation rate (%)")
+ax2.set_ylabel("Upper-tail exceedance rate (%)")
 ax2.set_ylim(-2, 120)
 ax2.axhline(10, color=REF, lw=0.9, ls=(0, (4, 3)), zorder=1)
 ax2.text(5.95, 15.0, "nominal 10% target", fontsize=7.0, color=REF, ha="right",

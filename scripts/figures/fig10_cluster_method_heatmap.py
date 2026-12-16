@@ -30,7 +30,7 @@ cols = ["Weekly seasonal-naive\n(capacity benchmark)", "Direct Q90\n(leave-one-c
 cmap = LinearSegmentedColormap.from_list("risk", ["#F3F0E6", "#E7C79F", "#C9705A", "#8F3B2F"])
 fig, ax = new_fig(TEXTW + 1.2, 3.0)
 im = ax.pcolormesh(np.arange(4) - 0.5, np.arange(8) - 0.5, mat,
-                   cmap=cmap, vmin=0, vmax=70, shading="flat",
+                   cmap=cmap, vmin=0, vmax=100, shading="flat",
                    edgecolors="white", linewidth=0.35)
 ax.set_xlim(-0.5, 2.5)
 ax.set_ylim(6.5, -1.5)
@@ -46,7 +46,7 @@ for i in range(7):
 ax.text(0, -1.0, "about half of test days in every cluster",
         fontsize=7.0, color="#8F3B2F", ha="center", va="center")
 cbar = fig.colorbar(im, ax=ax, fraction=0.046, pad=0.03)
-cbar.set_label("Peak underestimation rate (%)", fontsize=8)
+cbar.set_label("Rate (%)", fontsize=8)
 cbar.solids.set_rasterized(False)
 cbar.ax.tick_params(labelsize=7.5)
 save_fig(fig, "fig10_cluster_method_heatmap")

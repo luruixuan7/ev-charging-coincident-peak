@@ -49,7 +49,7 @@ ax1.set_xticks(x)
 ax1.set_xticklabels(labels)
 ax1.set_ylabel("Log1p dose coefficient")
 ax1.set_title("Actual vs. placebo transitions", pad=6)
-ax1.legend(loc="lower left", frameon=False, ncol=1)
+ax1.legend(loc="upper left", bbox_to_anchor=(0.0, -0.22, 1.0, 0.1), mode="expand", frameon=False, ncol=2)
 soft_grid(ax1, "y")
 panel_label(ax1, "a")
 

@@ -38,6 +38,7 @@ fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(FULLW, 3.65),
 
 # ---- (a) price state and load ----
 ax1.fill_between(hours, price["p10"], price["p90"], color=NAVY, alpha=0.12, lw=0, zorder=2)
+band = Patch(facecolor=NAVY, alpha=0.12, edgecolor="none", label="station-hour price P10–P90")
 lp, = ax1.plot(hours, price["mean"], color=NAVY, lw=1.9, zorder=3,
                label="price (CNY/kWh)")
 ax1.set_ylim(0, 1.30)
@@ -45,7 +46,7 @@ ax1.set_ylabel("Observed energy charge (CNY/kWh)", color=NAVY)
 ax1.tick_params(axis="y", colors=NAVY)
 ax1b = ax1.twinx()
 ll, = ax1b.plot(hours, load, color=CORAL, lw=1.9, ls=(0, (5, 2)), zorder=3,
-                label="cluster load (kWh)")
+                label="cluster energy (complete panel)")
 ax1b.scatter([11], [load[11]], s=38, color=CORAL, edgecolor="white", lw=0.7, zorder=5)
 ax1b.annotate("peak at 11:00", (11, load[11]), xytext=(13.2, 1430),
               fontsize=6.6, color=CORAL, ha="left", va="center",
@@ -57,7 +58,7 @@ ax1.set_xticklabels([f"{h:02d}" for h in hours[::2]])
 ax1.set_xlim(-0.5, 23.5)
 ax1.set_xlabel("Hour of day")
 ax1.set_title("Observed energy fee and load timing", pad=6)
-ax1.legend(handles=[lp, ll],
+ax1.legend(handles=[lp, ll, band],
            frameon=False, loc="upper left", fontsize=6.3, ncol=2,
            handlelength=1.4, columnspacing=0.9, borderaxespad=0.2)
 soft_grid(ax1, "y", alpha=0.18)
