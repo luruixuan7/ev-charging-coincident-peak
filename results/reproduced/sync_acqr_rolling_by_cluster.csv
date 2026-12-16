@@ -6,6 +6,13 @@ ACI,C04,18.75
 ACI,C05,6.25
 ACI,C06,12.5
 ACI,C07,0.0
+Bootstrap ensemble + residual calibration,C01,25.0
+Bootstrap ensemble + residual calibration,C02,12.5
+Bootstrap ensemble + residual calibration,C03,12.5
+Bootstrap ensemble + residual calibration,C04,18.75
+Bootstrap ensemble + residual calibration,C05,6.25
+Bootstrap ensemble + residual calibration,C06,12.5
+Bootstrap ensemble + residual calibration,C07,6.25
 Direct Q90,C01,43.75
 Direct Q90,C02,37.5
 Direct Q90,C03,25.0
@@ -13,13 +20,6 @@ Direct Q90,C04,25.0
 Direct Q90,C05,12.5
 Direct Q90,C06,12.5
 Direct Q90,C07,31.25
-EnbPI,C01,25.0
-EnbPI,C02,12.5
-EnbPI,C03,12.5
-EnbPI,C04,18.75
-EnbPI,C05,12.5
-EnbPI,C06,18.75
-EnbPI,C07,6.25
 OS-ACI,C01,18.75
 OS-ACI,C02,12.5
 OS-ACI,C03,6.25
@@ -34,8 +34,8 @@ OS-CQR,C04,12.5
 OS-CQR,C05,6.25
 OS-CQR,C06,12.5
 OS-CQR,C07,6.25
-OS-CQR+sync,C01,25.0
-OS-CQR+sync,C02,12.5
+OS-CQR+sync,C01,18.75
+OS-CQR+sync,C02,18.75
 OS-CQR+sync,C03,12.5
 OS-CQR+sync,C04,12.5
 OS-CQR+sync,C05,6.25
@@ -49,14 +49,14 @@ Peak-targeted CQR,C05,6.25
 Peak-targeted CQR,C06,12.5
 Peak-targeted CQR,C07,0.0
 Peak-targeted CQR+sync,C01,12.5
-Peak-targeted CQR+sync,C02,12.5
+Peak-targeted CQR+sync,C02,18.75
 Peak-targeted CQR+sync,C03,12.5
 Peak-targeted CQR+sync,C04,6.25
 Peak-targeted CQR+sync,C05,6.25
 Peak-targeted CQR+sync,C06,0.0
 Peak-targeted CQR+sync,C07,0.0
-SA-ACQR,C01,18.75
-SA-ACQR,C02,12.5
+SA-ACQR,C01,12.5
+SA-ACQR,C02,18.75
 SA-ACQR,C03,6.25
 SA-ACQR,C04,12.5
 SA-ACQR,C05,6.25

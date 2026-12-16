@@ -98,7 +98,7 @@ for c in clusters:
         pt_t.append(mb.predict(xt))
         pt_c.append(mb.predict(xc))
     pt_t, pt_c = np.mean(pt_t, axis=0), np.mean(pt_c, axis=0)
-    u["EnbPI"] = (pt_t, yc - pt_c)
+    u["Bootstrap ensemble + residual calibration"] = (pt_t, yc - pt_c)
 
     # local split conformal HGB
     mp = hgb_point(300).fit(xf, yf)

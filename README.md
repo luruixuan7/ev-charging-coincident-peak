@@ -8,7 +8,7 @@ Repository: https://github.com/luruixuan7/ev-charging-coincident-peak
 
 ## What is included
 
-- `scripts/analysis`: the analysis pipeline (01–04, 06–14, 17–25);
+- `scripts/analysis`: the analysis pipeline (01–04, 06–14, 17–26);
 - `scripts/lib/data.py`: reads the released aggregate tables, builds the
   cluster-hour and station-day panels, and applies the missing-value rules;
 - `scripts/remote`: provenance scripts for the seven-model comparison and the
@@ -32,10 +32,10 @@ reproduction from the frozen forecast files and processed panels.
 
 Requires Python 3.9 or newer with `numpy`, `pandas`, `scikit-learn`, `scipy`
 and `matplotlib`. The primary price analysis uses the released regulated TOU schedule; the release separates the regulated energy charge
-from the market-set charging-service fee. The clean July transition identifies
-a negative price-to-load effect; cluster peak effects remain mixed. SA-ACQR
-is the original synchronisation-aware calibration contribution, not the title
-or lead contribution. From the repository root:
+from the market-set charging-service fee. The July transition shows a schedule-based association with lower load in
+hours with larger rate increases; cluster peak effects remain mixed. SA-ACQR
+is a bounded synchronisation-aware calibration variant, not the title or lead
+contribution. From the repository root:
 
 ```bash
 python scripts/run_all.py

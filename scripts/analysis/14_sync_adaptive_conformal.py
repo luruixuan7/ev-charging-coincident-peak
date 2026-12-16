@@ -114,12 +114,13 @@ def build_sync_features():
         idx = act.groupby(["date", "充电站ID"])["energy_kwh"].idxmax()
         pm = act.loc[idx, ["date", "充电站ID", "hour"]].rename(columns={"hour": "sp_hour"})
         pe = act.groupby(["date", "充电站ID"])["energy_kwh"].sum().rename("se").reset_index()
-        pm = pm.merge(pe, on=["date", "充电站ID"])
+        sp = act.groupby(["date", "充电站ID"])["energy_kwh"].max().rename("sp").reset_index()
+        pm = pm.merge(pe, on=["date", "充电站ID"]).merge(sp, on=["date", "充电站ID"])
         pm["h_star"] = pm["date"].map(hstar)
         agree = pm.groupby("date").apply(lambda g: (g["sp_hour"] == g["h_star"]).mean())
         hsd = pm.groupby("date")["sp_hour"].std()
-        cv = pm.groupby("date")["se"].apply(lambda x: x.std() / max(x.mean(), 1e-9))
-        Ssum = pe.groupby("date")["se"].sum()
+        cv = pm.groupby("date")["sp"].apply(lambda x: x.std() / max(x.mean(), 1e-9))
+        Ssum = sp.groupby("date")["sp"].sum()
         ci = P / Ssum.replace(0, np.nan)
         tot = ch.sum(axis=1)
         hshare = pd.Series([ch.loc[d, hstar[d]] for d in ch.index], index=ch.index) / tot
@@ -217,7 +218,7 @@ def static_rows(c):
     res = yc - mod["mp"].predict(xc)
     u["Split conformal (HGB, local)"] = mod["mp"].predict(xt) + np.quantile(
         res, (1 - ALPHA) * (1 + 1 / len(res)))
-    u["EnbPI"] = mod["pt_t"] + np.quantile(yc - mod["pt_c"], 1 - ALPHA)
+    u["Bootstrap ensemble + residual calibration"] = mod["pt_t"] + np.quantile(yc - mod["pt_c"], (1 - ALPHA) * (1 + 1 / len(yc)))
     u["Vanilla hourly CQR -> peak"] = mod["vanilla"]
     out = []
     for m, arr in u.items():
@@ -315,8 +316,8 @@ def rolling_rows_factory():
             res = yc - mp.predict(xc)
             u["Split conformal (HGB, local)"] = mp.predict(xt)[0] + np.quantile(
                 res, (1 - ALPHA) * (1 + 1 / len(res)))
-            u["EnbPI"] = np.mean(pt_t) + np.quantile(
-                yc - np.mean(pt_c, axis=0), 1 - ALPHA)
+            u["Bootstrap ensemble + residual calibration"] = np.mean(pt_t) + np.quantile(
+                yc - np.mean(pt_c, axis=0), (1 - ALPHA) * (1 + 1 / len(yc)))
             u["Vanilla hourly CQR -> peak"] = vanilla[0]
             for m, up in u.items():
                 out.append({"protocol": "rolling", "method": m, "cluster": c,

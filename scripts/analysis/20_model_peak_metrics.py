@@ -19,16 +19,16 @@ import pandas as pd
 import data as D
 
 TEST_DAYS = np.arange(292, 365)
-panel = D.build_cluster_hour_panel()
-clusters = sorted(panel["cluster"].unique())
-actual = {}
-actual_hourly = {}
-for c in clusters:
-    piv = (panel[panel["cluster"] == c]
-           .pivot_table(index="date", columns="hour", values="energy_kwh",
-                        aggfunc="sum", fill_value=0.0).sort_index())
-    actual_hourly[c] = piv.to_numpy(float)
-    actual[c] = actual_hourly[c].max(axis=1)
+# Public reproduction entry: read the frozen cluster-hour panel and forecast
+# archives directly. No unpublished station-hour input is required.
+zpanel = np.load(D.OUT / "cluster_hour_panel.npz", allow_pickle=True)
+clusters = [str(x) for x in zpanel["clusters"]]
+panel_dates = pd.to_datetime(zpanel["dates"])
+assert len(panel_dates) == 365 and len(clusters) == 7
+assert str(panel_dates[TEST_DAYS[0]].date()) == "2026-06-20"
+assert str(panel_dates[TEST_DAYS[-1]].date()) == "2026-08-31"
+actual_hourly = {c: zpanel["values"][i].astype(float) for i, c in enumerate(clusters)}
+actual = {c: actual_hourly[c].max(axis=1) for c in clusters}
 
 trained = np.load(D.OUT / "forecasts_trained.npz", allow_pickle=True)
 zero = np.load(D.OUT / "forecasts_zeroshot.npz", allow_pickle=True)

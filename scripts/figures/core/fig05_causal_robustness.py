@@ -2,7 +2,7 @@
 """Core Fig. 5  Causal robustness for the released TOU schedule.
 
 (a) Actual transition effects vs placebo transitions 21 days earlier.
-(b) Clean-July coefficient across alternative 14--45-day windows.
+(b) July coefficient across alternative 14--45-day windows.
 """
 import sys
 from pathlib import Path
@@ -60,7 +60,7 @@ ax2.errorbar(w["window_days"], w["beta"], yerr=1.96 * w["se"], fmt="o-",
 ax2.axhline(0, color=MUTED, lw=0.8)
 ax2.set_xlabel("Pre/post window (days)")
 ax2.set_ylabel("Log1p dose coefficient")
-ax2.set_title("Clean-July window sensitivity", pad=6)
+ax2.set_title("July window sensitivity", pad=6)
 ax2.set_xticks(w["window_days"].tolist())
 soft_grid(ax2, "y")
 panel_label(ax2, "b")

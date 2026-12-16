@@ -22,6 +22,8 @@ and figure checks be verified without a GPU.
 | Table 9 | `scripts/analysis/21_load_shift_boundary.py` | primary hourly aggregate | `load_shift_boundary_summary.csv` |
 | Figure 5 | `scripts/analysis/25_causal_robustness.py` | released schedule + primary hourly aggregate | `schedule_placebo_transitions.csv`, `schedule_window_robustness.csv` |
 | Table 10, direct cluster-day effects | `scripts/analysis/24_official_tou_schedule.py` | released schedule + primary hourly aggregate | `official_cluster_transition_effects.csv`, `official_cluster_event_study.csv` |
+| Table S4, ancillary cluster-day | `scripts/analysis/26_cluster_ancillary.py` | primary hourly aggregate + released schedule | `released_cluster_ancillary.csv`, `released_cluster_peak_circular.csv` |
+
 | Supplement S1–S12; Tables S1–S3 | `scripts/analysis/08`, `09`, `11`, `12`, `13`, `19`, `23`; `scripts/figures` | primary + external aggregates | `supplementary/` source PDFs and `paper/supplementary_material.pdf` |
 | Multi-station proxies (text) | `scripts/analysis/22_multi_station_proxy.py` | primary station-hour/day aggregates | `primary_multi_station_holdout.csv` |
 
@@ -55,7 +57,7 @@ not a checkpoint-free training pipeline.
 python scripts/run_all.py
 ```
 
-The run order is 01–04, 06–14, 17–25. It requires the aggregate datasets under
+The run order is 01–04, 06–14, 17–26. It requires the aggregate datasets under
 `datasets/` and the frozen forecast archives already present in
 `results/reproduced`. The primary-data analyses are CPU-only; the remote model
 comparison is documented separately and requires a GPU environment.

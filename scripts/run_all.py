@@ -34,6 +34,7 @@ SCRIPTS = [
     "analysis/23_rank_rule_sensitivity.py",
     "analysis/24_official_tou_schedule.py",
     "analysis/25_causal_robustness.py",
+    "analysis/26_cluster_ancillary.py",
 ]
 
 for s in SCRIPTS:

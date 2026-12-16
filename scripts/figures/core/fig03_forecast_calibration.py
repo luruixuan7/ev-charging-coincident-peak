@@ -26,7 +26,7 @@ ro = sync_acqr_rolling().set_index("method")
 methods = [
     ("Direct Q90", "Direct Q90"),
     ("Peak-targeted CQR", "Peak-targeted CQR"),
-    ("EnbPI", "EnbPI"),
+    ("Bootstrap ensemble + residual calibration", "Bootstrap ensemble\n+ residual calibration"),
     ("ACI", "ACI"),
     ("OS-CQR", "OS-CQR\n(batch)"),
     ("OS-ACI", "OS-ACI"),
