@@ -1,4 +1,4 @@
-date,official_category,energy_fee_per_kwh,month,season
+date,schedule_category,energy_fee_per_kwh,month,season
 2025-09-01,flat,0.670660023512288,9,summer
 2025-09-01,high,1.1387685606241922,9,summer
 2025-09-01,valley,0.32764129280948273,9,summer

@@ -1,22 +1,16 @@
 # -*- coding: utf-8 -*-
-"""Official Anhui TOU schedule: direct transition tests.
+"""Released TOU schedule: direct transition tests.
 
-The primary release separates the energy charge (电费) from the charging
-service fee (服务费). The released energy-charge profile matches the Anhui
-2025 industrial/commercial TOU policy (effective 1 July 2025), whose seasonal
-boundaries coincide with the four detected transitions. This script uses the
-official schedule, not transaction-derived prices, to define:
+The primary release separates the energy charge from the charging service fee.
+The released energy-charge profile defines a regulated TOU schedule whose
+seasonal boundaries coincide with the four detected transitions. This script
+uses the released schedule, not transaction prices, to define:
 
 1. the four seasonal transitions and hourly price multipliers;
 2. an official station-hour dose for the two-way fixed-effects design;
 3. cluster-day transition effects on the daily max-of-sums, coincidence index,
    high-price-hour share and peak hour, controlling for cluster and weekday.
 
-Official policies used:
-  Anhui DRC/Energy Bureau, notice effective 2025-07-01,
-  https://fzggw.ah.gov.cn/public/7011/149979901.html
-  EV charging FAQ: energy fee follows the TOU policy; service fee is market-set,
-  https://fzggw.ah.gov.cn/content/article/150317711
 """
 import sys
 from pathlib import Path
@@ -41,7 +35,7 @@ def season_group(month):
     return "spring_autumn"
 
 
-def official_category(month, hour):
+def schedule_category(month, hour):
     s = season_group(month)
     if s == "summer":
         if 16 <= hour <= 23:
@@ -63,8 +57,8 @@ def official_category(month, hour):
     return "valley"
 
 
-def official_multiplier(month, hour):
-    cat = official_category(month, hour)
+def schedule_multiplier(month, hour):
+    cat = schedule_category(month, hour)
     if cat == "flat":
         return 1.0
     if cat == "valley":
@@ -72,13 +66,13 @@ def official_multiplier(month, hour):
     return 1.843 if season_group(month) in ("summer", "winter") else 1.74
 
 
-def official_frame(dates):
+def schedule_frame(dates):
     rows = []
     for d in dates:
         for h in range(24):
             rows.append({"date": d, "hour": h,
-                         "official_category": official_category(d.month, h),
-                         "official_multiplier": official_multiplier(d.month, h)})
+                         "schedule_category": schedule_category(d.month, h),
+                         "schedule_multiplier": schedule_multiplier(d.month, h)})
     return pd.DataFrame(rows)
 
 
@@ -142,13 +136,13 @@ def design(df, post_col="post", cluster_col="cluster", date_col="date"):
 begin = pd.Timestamp("2025-09-01")
 end = pd.Timestamp("2026-08-31")
 dates = pd.date_range(begin, end, freq="D")
-official = official_frame(dates)
+official = schedule_frame(dates)
 
 h = D.load_hourly()
 h["energy_fee_per_kwh"] = h["电费"] / h["充电量kwh"].replace(0, np.nan)
 h = h.merge(official, on=["date", "hour"], how="left")
 val = h.dropna(subset=["energy_fee_per_kwh"]).groupby(
-    ["date", "official_category"])["energy_fee_per_kwh"].median().reset_index()
+    ["date", "schedule_category"])["energy_fee_per_kwh"].median().reset_index()
 val["month"] = val["date"].dt.month
 val["season"] = val["month"].map(season_group)
 D.save_csv(val, "official_schedule_price_validation.csv")
@@ -161,12 +155,12 @@ always = sorted(D.build_station_day_panel()
 sh = D.build_station_hour_panel()
 sh = sh[sh["充电站ID"].isin(always)].copy()
 
-official_by_hour = official.pivot(index="date", columns="hour", values="official_multiplier")
+schedule_by_hour = official.pivot(index="date", columns="hour", values="schedule_multiplier")
 dose_rows = []
 station_ev_rows = []
 for T in TRANSITIONS:
-    pre = official_by_hour.loc[max(begin, T - pd.Timedelta(days=PRICE_W)):T - pd.Timedelta(days=1)].mean()
-    post = official_by_hour.loc[T:min(end, T + pd.Timedelta(days=PRICE_W - 1))].mean()
+    pre = schedule_by_hour.loc[max(begin, T - pd.Timedelta(days=PRICE_W)):T - pd.Timedelta(days=1)].mean()
+    post = schedule_by_hour.loc[T:min(end, T + pd.Timedelta(days=PRICE_W - 1))].mean()
     dose = np.log(post / pre)
     rows = []
     for d in pd.date_range(T - pd.Timedelta(days=OUT_W), T + pd.Timedelta(days=OUT_W - 1)):
@@ -209,7 +203,7 @@ for c in sorted(panel["cluster"].unique()):
            .pivot_table(index="date", columns="hour", values="energy_kwh",
                         aggfunc="sum", fill_value=0.0).sort_index())
     for d in piv.index:
-        mult = official[official.date == d].set_index("hour")["official_multiplier"]
+        mult = official[official.date == d].set_index("hour")["schedule_multiplier"]
         high = [h for h in range(24) if mult.get(h, 1.0) > 1.0]
         hp.append({"cluster_id": c, "date": d,
                    "high_price_share": float(piv.loc[d, high].sum() / max(piv.loc[d].sum(), 1e-9))})
@@ -261,7 +255,7 @@ D.save_csv(pd.DataFrame(effects), "official_cluster_transition_effects.csv")
 D.save_csv(pd.DataFrame(ev_rows), "official_cluster_event_study.csv")
 
 print("official price validation by season/category")
-print(val.groupby(["season", "official_category"])["energy_fee_per_kwh"].median().round(3).to_string())
+print(val.groupby(["season", "schedule_category"])["energy_fee_per_kwh"].median().round(3).to_string())
 print("\nofficial station-hour dose effects")
 print(pd.DataFrame(dose_rows)[["transition", "beta_official", "se_official", "lead_p"]].round(3).to_string(index=False))
 print("\ncluster-day official transition effects")
