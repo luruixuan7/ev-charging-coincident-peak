@@ -13,8 +13,9 @@ the same periods, multipliers and applicability.
   market-set charging-service fee (`服务费`).
 - Effective boundaries: four transitions observed in the release,
   2025-10-01, 2025-12-01, 2026-02-01 and 2026-07-01.
-- Applicability: all 53 stations with any recorded order over the analysis
-  window 2025-09-01 to 2026-08-31.
+- Applicability: the base rule is used for the 46-station station-hour
+  regression sample over 2025-09-01 to 2026-08-31; the cluster-day analyses use
+  all 53 stations with any recorded order.
 - Base schedule used: high 1.740 / 1.843, valley 0.382, flat 1.000. The
   315 kVA+ sharp-price and holiday deep-valley provisions are not applied
   because station capacity is not in the release.

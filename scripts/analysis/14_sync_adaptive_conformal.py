@@ -388,17 +388,18 @@ with open(D.OUT / "sync_acqr_protocol.json", "w", encoding="utf-8") as f:
         "alpha": ALPHA, "gamma": GAMMA, "seed": SEED,
         "fit_days": [7, 229], "cal_days": [256, 291], "test_days": [292, 364],
         "rolling_roll_days": [int(x) for x in ROLL_DAYS],
-        "rolling_train": 140, "rolling_cal": 20,
+        "rolling_history_days": 140, "rolling_fit_days": 120, "rolling_cal_days": 20,
+        "rolling_update": "after each prediction date, using that date's one cluster-day peak per cluster; applied to the next prediction date",
         "hgb": {"max_iter": 300, "lr": 0.05, "leaves": 31, "seed": SEED,
-                "enbpi": "30 bootstraps x 200 iterations"},
+                "bootstrap_ensemble": "30 bootstraps x 200 iterations"},
         "features_base": ("7 lagged peaks + 7 lagged totals + 7 lagged valley "
                           "shares + dow/month sin/cos"),
         "features_sync": ("trailing 7-day mean (lag 1) of peak-hour agreement, "
                           "peak-hour SD, cross-station peak CV, coincidence "
                           "index, peak-hour energy share"),
-        "methods": ("Direct Q90; Peak-targeted CQR; EnbPI; ACI; Vanilla hourly "
+        "methods": ("Direct Q90; Peak-targeted CQR; Bootstrap ensemble + residual calibration; ACI; Vanilla hourly "
                     "CQR->peak; Split conformal (HGB, local); OS-CQR; OS-CQR+sync; "
-                    "Peak-targeted CQR+sync; OS-ACI; SA-ACQR (proposed)"),
+                    "Peak-targeted CQR+sync; OS-ACI; SA-ACQR (bounded variant)"),
         "note": ("adaptive methods (ACI, OS-ACI, SA-ACQR) use realised peaks of "
                  "preceding test days only; all methods use identical splits, "
                  "alpha and HGB hyper-parameters; pinball loss is the 0.9-quantile "

@@ -75,10 +75,10 @@ ax2.axvline(0, color="#6B7280", lw=0.8, ls=(0, (3, 2)), zorder=1)
 ax2.set_xticks([-3, -2, -1, 0, 1, 2])
 ax2.set_xlabel("Weeks relative to transition (week −1 is base)")
 ax2.set_ylabel("Log1p dose-response coefficient")
-ax2.set_title("Official-schedule event study", pad=6)
+ax2.set_title("Schedule-based exposure event study", pad=6)
 ax2.legend(frameon=False, fontsize=6.5, ncol=2, loc="upper right",
            handlelength=1.3, columnspacing=0.9, borderaxespad=0.2)
-ax2.text(0.02, 0.04, f"pooled official coefficient = −{abs(pooled):.2f}",
+ax2.text(0.02, 0.04, f"pooled schedule coefficient = −{abs(pooled):.2f}",
          transform=ax2.transAxes, fontsize=6.4, color=NAVY,
          bbox=dict(fc="white", ec="none", pad=0.3))
 soft_grid(ax2, "y", alpha=0.22)
