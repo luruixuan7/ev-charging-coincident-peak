@@ -33,7 +33,10 @@ reproduction from the frozen forecast files and processed panels.
 Requires Python 3.9 or newer with `numpy`, `pandas`, `scikit-learn`, `scipy`
 and `matplotlib`. The primary price analysis uses the official Anhui 2025
 peak--valley schedule; the release separates the regulated energy charge
-from the market-set charging-service fee. From the repository root:
+from the market-set charging-service fee. The clean July transition identifies
+a negative price-to-load effect; cluster peak effects remain mixed. SA-ACQR
+is the original synchronisation-aware calibration contribution, not the title
+or lead contribution. From the repository root:
 
 ```bash
 python scripts/run_all.py
