@@ -52,6 +52,7 @@ ax1b.annotate("peak at 11:00", (11, load[11]), xytext=(13.2, 1430),
               fontsize=6.6, color=CORAL, ha="left", va="center",
               arrowprops=dict(arrowstyle="->", color=CORAL, lw=0.7))
 ax1b.tick_params(axis="y", colors=CORAL)
+ax1b.set_ylabel("Mean cluster-hour energy (kWh)", color=CORAL)
 ax1b.set_ylim(0, 1750)
 ax1.set_xticks(hours[::2])
 ax1.set_xticklabels([f"{h:02d}" for h in hours[::2]])
