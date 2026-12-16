@@ -49,7 +49,7 @@ def arrow(x0, y0, x1, y1, dashed=False):
 
 # main pipeline
 card(0.5, 42, 17.0, 14.0, "Transaction\nsource",
-     "809,920 cleaned orders\n2025-08-30 \u2192 2026-08-31\n56 stations, 7 groups",
+     "809,920 cleaned orders\none year of data\n56 stations, 7 groups",
      "#3B6EA5", "#EAF1F8", 1, fs=7.6, ss=6.7)
 card(18.9, 42, 17.0, 14.0, "Quality\nchecks",
      "coverage, non-negative\nenergy, daily\u2194hourly\nenergy identity",
@@ -95,7 +95,7 @@ ax.text(46.0, 32.2, "external checks feed the boundary claims", fontsize=6.7,
         ha="center", va="center", color="#555555")
 
 ax.text(50.0, 2.0,
-        "No raw orders, license plates, station names, customer IDs or coordinates enter the released data.  Analysis window: 2025-09-01 \u2192 2026-08-31 (365 days).",
+        "No raw orders, license plates, station names, customer IDs or coordinates enter the released data.  Analysis window: one complete year (365 days).",
         fontsize=6.8, ha="center", va="center", color="#666666", style="italic")
 
 check_text_fit(fig, pairs)

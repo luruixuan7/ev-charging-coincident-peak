@@ -23,7 +23,7 @@ actual = pd.read_csv(REPRO / "official_tou_transition_effects.csv")
 placebo = pd.read_csv(REPRO / "schedule_placebo_transitions.csv")
 windows = pd.read_csv(REPRO / "schedule_window_robustness.csv")
 
-labels = ["2025-10", "2025-12", "2026-02", "2026-07"]
+labels = ["Oct", "Dec", "Feb", "Jul"]
 actual = actual.set_index("transition").loc[
     ["2025-10-01", "2025-12-01", "2026-02-01", "2026-07-01"]]
 placebo = placebo.set_index("transition").loc[
