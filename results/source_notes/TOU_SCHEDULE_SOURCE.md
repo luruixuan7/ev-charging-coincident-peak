@@ -17,8 +17,8 @@ the same periods, multipliers and applicability.
   regression sample over 2025-09-01 to 2026-08-31; the cluster-day analyses use
   all 53 stations with any recorded order.
 - Base schedule used: high 1.740 / 1.843, valley 0.382, flat 1.000. The
-  315 kVA+ sharp-price and holiday deep-valley provisions are not applied
-  because station capacity is not in the release.
+  Capacity-specific and holiday-specific provisions are not applied
+  because the required station metadata are not in the release.
 - Validation: median observed energy charges across the four transitions are
   0.298--0.355 CNY/kWh in valley hours, 0.614--0.674 in flat hours and
   1.038--1.108 in high-price hours (Table S3), which validates the period

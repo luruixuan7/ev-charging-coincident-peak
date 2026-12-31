@@ -1,6 +1,6 @@
 # EV Charging Coincident-Peak Analysis
 
-Code, processed results, figures and supplementary material for the study
+Code and processed numerical data for the study
 **"Coincident Peaks in Public EV Charging: Measurement, Forecast Undercoverage,
 and Calibration for Capacity Risk"**.
 
@@ -17,10 +17,6 @@ Repository: https://github.com/luruixuan7/ev-charging-coincident-peak
 - `scripts/figures`: scripts for the five core figures;
 - `results/reproduced`: result tables, JSON protocols and frozen forecast
   artifacts;
-- `figures/core` and `figures/supplementary`: the five main figures and
-  S1–S12;
-- `paper/main.pdf` and `paper/supplementary_material.pdf`: the revised
-  manuscript and supplementary material;
 - `REPRODUCIBILITY.md`: table/figure-to-script-to-output map and commands.
 
 The de-identified aggregate input data are **not included in this release**.
@@ -55,8 +51,7 @@ checkpoints and package versions are recorded in
 
 ## Data availability
 
-The analysis scripts, processed result files, figures and supplementary
-material are available in this repository. The de-identified aggregate input
+The analysis scripts and processed numerical files are available in this repository. Manuscript PDFs and rendered figures are excluded from the current code-and-data release. Figure-generation scripts are retained. The de-identified aggregate input
 data are not included in the current release. The data are required to rerun
 some raw-input analyses; the frozen forecast and processed panels are included
 for verification of the reported results.

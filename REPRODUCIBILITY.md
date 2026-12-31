@@ -24,7 +24,7 @@ and figure checks be verified without a GPU.
 | Table 10, direct cluster-day effects | `scripts/analysis/24_official_tou_schedule.py` | released schedule + primary hourly aggregate | `official_cluster_transition_effects.csv`, `official_cluster_event_study.csv` |
 | Table S4, ancillary cluster-day | `scripts/analysis/26_cluster_ancillary.py` | primary hourly aggregate + released schedule | `released_cluster_ancillary.csv`, `released_cluster_peak_circular.csv` |
 
-| Supplement S1–S12; Tables S1–S3 | `scripts/analysis/08`, `09`, `11`, `12`, `13`, `19`, `23`; `scripts/figures` | primary + external aggregates | `supplementary/` source PDFs and `paper/supplementary_material.pdf` |
+| Supplement S1–S12; Tables S1–S3 | `scripts/analysis/08`, `09`, `11`, `12`, `13`, `19`, `23`; `scripts/figures` | primary + external aggregates | numerical CSV outputs and locally generated figures (PDF manuscripts are not distributed) |
 | Multi-station proxies (text) | `scripts/analysis/22_multi_station_proxy.py` | primary station-hour/day aggregates | `primary_multi_station_holdout.csv` |
 
 ## Main model checks
