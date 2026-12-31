@@ -20,7 +20,7 @@ Repository: https://github.com/luruixuan7/ev-charging-coincident-peak
 - `REPRODUCIBILITY.md`: table/figure-to-script-to-output map and commands.
 
 The de-identified aggregate input data are **not included in this release**.
-Place the released tables under `datasets/` to reproduce the full pipeline.
+Download station_hour.csv, station_day.csv and station_metadata.csv using the unchanged manuscript link https://figshare.com/s/eb4552a43f5b1e2217fa and place them under `datasets/primary_aggregate/`. English headers are read directly. Public primary dates are shifted labels; see DATE_CONVENTION.md for the preserved weekday phase.
 The scripts document the expected inputs; the repository currently supports
 reproduction from the frozen forecast files and processed panels.
 

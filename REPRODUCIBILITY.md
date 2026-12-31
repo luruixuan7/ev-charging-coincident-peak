@@ -1,6 +1,6 @@
 # Reproducibility map
 
-All paths are relative to the repository root. The repository is the
+All paths are relative to the repository root. Primary public dates are confidentiality-shifted labels, not literal observation dates; see DATE_CONVENTION.md. The primary loader supports the English CSV files distributed through the unchanged Figshare manuscript link. The repository is the
 revision snapshot; the paper's `Data availability` statement points here.
 Raw aggregate inputs are not included, so a full rerun from the raw transaction
 tables requires placing them under `datasets/`. The frozen forecast archives

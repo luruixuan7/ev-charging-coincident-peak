@@ -25,9 +25,9 @@ windows = pd.read_csv(REPRO / "schedule_window_robustness.csv")
 
 labels = ["Oct", "Dec", "Feb", "Jul"]
 actual = actual.set_index("transition").loc[
-    ["2025-10-01", "2025-12-01", "2026-02-01", "2026-07-01"]]
+    ["2024-10-01", "2024-12-01", "2025-02-01", "2025-07-01"]]
 placebo = placebo.set_index("transition").loc[
-    ["2025-10-01", "2025-12-01", "2026-02-01", "2026-07-01"]]
+    ["2024-10-01", "2024-12-01", "2025-02-01", "2025-07-01"]]
 
 fig, (ax1, ax2) = plt.subplots(
     1, 2, figsize=(FULLW, 3.75),

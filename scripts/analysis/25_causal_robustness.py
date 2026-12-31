@@ -21,11 +21,11 @@ import pandas as pd
 
 import data as D
 
-TRANSITIONS = pd.to_datetime(["2025-10-01", "2025-12-01", "2026-02-01", "2026-07-01"])
+TRANSITIONS = pd.to_datetime(["2024-10-01", "2024-12-01", "2025-02-01", "2025-07-01"])
 PRICE_W = 45
 OUT_W = 21
-BEGIN = pd.Timestamp("2025-09-01")
-END = pd.Timestamp("2026-08-31")
+BEGIN = pd.Timestamp("2024-09-01")
+END = pd.Timestamp("2025-08-31")
 
 
 def season_group(month):
@@ -164,7 +164,7 @@ for T in TRANSITIONS:
 D.save_csv(pd.DataFrame(placebo_rows), "schedule_placebo_transitions.csv")
 
 # ---- alternative windows for the clean July transition -------------------
-july = pd.Timestamp("2026-07-01")
+july = pd.Timestamp("2025-07-01")
 window_rows = []
 for W in (14, 21, 28, 45):
     win = sh[(sh["date"] >= july - pd.Timedelta(days=W)) &

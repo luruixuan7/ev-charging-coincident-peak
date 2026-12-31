@@ -25,8 +25,8 @@ zpanel = np.load(D.OUT / "cluster_hour_panel.npz", allow_pickle=True)
 clusters = [str(x) for x in zpanel["clusters"]]
 panel_dates = pd.to_datetime(zpanel["dates"])
 assert len(panel_dates) == 365 and len(clusters) == 7
-assert str(panel_dates[TEST_DAYS[0]].date()) == "2026-06-20"
-assert str(panel_dates[TEST_DAYS[-1]].date()) == "2026-08-31"
+assert str(panel_dates[TEST_DAYS[0]].date()) == "2025-06-20"
+assert str(panel_dates[TEST_DAYS[-1]].date()) == "2025-08-31"
 actual_hourly = {c: zpanel["values"][i].astype(float) for i, c in enumerate(clusters)}
 actual = {c: actual_hourly[c].max(axis=1) for c in clusters}
 

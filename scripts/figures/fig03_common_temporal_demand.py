@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Fig. 3  Common temporal demand in the primary data.
 
-(a) PC1 variance share per cluster (analysis window 2025-09-01..2026-08-31).
+(a) PC1 variance share per cluster (analysis window 2024-09-01..2025-08-31).
 (b) Distribution of station-level R2 against the common factor, per cluster.
 Reads the reproducibility outputs of 02_common_factor.py.
 """

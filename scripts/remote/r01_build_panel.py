@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """r01  Build the complete cluster-hour panel on the remote server.
 
-Same conventions as the local pipeline: analysis window 2025-09-01..2026-08-31
+Same conventions as the local pipeline: analysis window 2024-09-01..2025-08-31
 (365 days), released aggregates contain only station-hours with orders, an
 absent station-hour means zero energy, complete grid via explicit
 reindex(fill_value=0), no NaN allowed.
@@ -15,7 +15,7 @@ import pandas as pd
 ROOT = Path("/root/ev_paper")
 DATA = ROOT / "data"
 OUT = ROOT / "results"
-ANALYSIS_START, ANALYSIS_END = "2025-09-01", "2026-08-31"
+ANALYSIS_START, ANALYSIS_END = "2024-09-01", "2025-08-31"
 
 meta = pd.read_csv(DATA / "station_metadata.csv", dtype={"充电站ID": str})
 meta = meta.rename(columns={"簇编号": "cluster"})

@@ -2,8 +2,8 @@
   "context_length_hours": 168,
   "horizon_hours": 24,
   "days_total": 365,
-  "date_start": "2025-09-01",
-  "date_end": "2026-08-31",
+  "date_start": "2024-09-01",
+  "date_end": "2025-08-31",
   "fit_days": [
     7,
     229

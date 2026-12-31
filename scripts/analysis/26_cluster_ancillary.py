@@ -22,7 +22,7 @@ import pandas as pd
 
 import data as D
 
-TRANSITIONS = pd.to_datetime(["2025-10-01", "2025-12-01", "2026-02-01", "2026-07-01"])
+TRANSITIONS = pd.to_datetime(["2024-10-01", "2024-12-01", "2025-02-01", "2025-07-01"])
 OUT_W = 21
 ALPHA = 0.1
 
@@ -69,7 +69,7 @@ def ols_cluster(y, X, groups):
 
 def design(df):
     cluster = pd.Categorical(df["cluster"])
-    wd = df["date"].dt.weekday
+    wd = D.calendar_weekday(df["date"])
     X = [np.ones(len(df)), df["post"].to_numpy(float)]
     for k in range(1, len(cluster.categories)):
         X.append((cluster.codes == k).astype(float))

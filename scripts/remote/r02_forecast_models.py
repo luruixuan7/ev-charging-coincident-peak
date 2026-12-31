@@ -2,7 +2,7 @@
 """r02  Cross-family forecast comparison on the cluster daily-peak target.
 
 Unified protocol (identical for all seven models):
-  * cluster-hour load panel, 365 days (2025-09-01..2026-08-31);
+  * cluster-hour load panel, 365 days (2024-09-01..2025-08-31);
   * context = previous 168 hours, horizon = 24 hours;
   * target-day split (0-based day index):
         fit            7..229   (223 days)

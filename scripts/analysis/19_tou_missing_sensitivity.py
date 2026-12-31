@@ -155,9 +155,9 @@ def ivw(df, bcol, secol):
 
 b, se = ivw(tr, "beta", "se")
 out.append({"estimate": "IVW all transitions", "beta": b, "se": se})
-sub = tr[tr["transition"] != "2025-12-01"]
+sub = tr[tr["transition"] != "2024-12-01"]
 b, se = ivw(sub, "beta", "se")
-out.append({"estimate": "IVW excluding December 2025", "beta": b, "se": se})
+out.append({"estimate": "IVW excluding December 2024", "beta": b, "se": se})
 for _, r in tr.iterrows():
     s = tr[tr["transition"] != r["transition"]]
     b, se = ivw(s, "beta", "se")

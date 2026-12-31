@@ -12,8 +12,8 @@ not used: a station that starts (or resumes) after a gap creates a large
   * sample = the 46 stations with orders on the first day of the window
     (stations that open later - S004, S014, S026, S040, S049, S053, S054 -
     are excluded from station-level metrics; they remain in cluster sums);
-  * time resolution = 52 complete 7-day weeks (2025-09-01..2026-08-30;
-    the final single day 2026-08-31 is excluded from the weekly geometry);
+  * time resolution = 52 complete 7-day weeks (2024-09-01..2025-08-30;
+    the final single day 2025-08-31 is excluded from the weekly geometry);
     log1p weekly totals; 2 of 2392 station-weeks are zero.  This removes the
     day-level zero artifacts and avoids a one-day 'week' at the window edge;
   * a supplementary daily measure uses only active station-days (both
@@ -124,7 +124,7 @@ for cl in sorted(meta.unique()):
                                          else "significantly more negative than null")})
 
 # ---- robustness: include the two first-week starters (S004, S049) ----
-week1 = sorted(entry[entry <= pd.Timestamp("2025-09-08")].index)
+week1 = sorted(entry[entry <= pd.Timestamp("2024-09-08")].index)
 sd_w = sd_all[sd_all["充电站ID"].isin(week1)].copy()
 wk_piv = sd_w.pivot_table(index="date", columns="充电站ID", values="energy_kwh",
                           aggfunc="sum", fill_value=0.0)

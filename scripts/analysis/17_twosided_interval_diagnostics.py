@@ -46,7 +46,7 @@ def peak_features(vals, dates, dp, dt, day):
     pt = dt[max(0, day - 7):day]
     pt = np.pad(pt, (7 - len(pt), 0))
     v = [vf(max(0, day - k)) for k in range(7, 0, -1)]
-    dow = dates[day].weekday()
+    dow = D.calendar_weekday(dates[day])
     mo = dates[day].month
     return np.r_[pp, pt, v, np.sin(2 * np.pi * dow / 7), np.cos(2 * np.pi * dow / 7),
                  np.sin(2 * np.pi * mo / 12), np.cos(2 * np.pi * mo / 12)]

@@ -9,8 +9,8 @@
     "C07"
   ],
   "days": 365,
-  "date_min": "2025-09-01",
-  "date_max": "2026-08-31",
+  "date_min": "2024-09-01",
+  "date_max": "2025-08-31",
   "total_energy_kwh": 21242760.075,
   "raw_window_energy_kwh": 21242760.074999996,
   "release_energy_kwh": 21243841.768999998,

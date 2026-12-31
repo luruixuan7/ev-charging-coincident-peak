@@ -12,9 +12,9 @@ the same periods, multipliers and applicability.
 - Source: the release's energy-charge field (`电费`), which is separate from the
   market-set charging-service fee (`服务费`).
 - Effective boundaries: four transitions observed in the release,
-  2025-10-01, 2025-12-01, 2026-02-01 and 2026-07-01.
+  2024-10-01, 2024-12-01, 2025-02-01 and 2025-07-01.
 - Applicability: the base rule is used for the 46-station station-hour
-  regression sample over 2025-09-01 to 2026-08-31; the cluster-day analyses use
+  regression sample over 2024-09-01 to 2025-08-31; the cluster-day analyses use
   all 53 stations with any recorded order.
 - Base schedule used: high 1.740 / 1.843, valley 0.382, flat 1.000. The
   Capacity-specific and holiday-specific provisions are not applied

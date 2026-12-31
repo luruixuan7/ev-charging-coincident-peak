@@ -21,7 +21,7 @@ import pandas as pd
 
 import data as D
 
-TRANSITIONS = pd.to_datetime(["2025-10-01", "2025-12-01", "2026-02-01", "2026-07-01"])
+TRANSITIONS = pd.to_datetime(["2024-10-01", "2024-12-01", "2025-02-01", "2025-07-01"])
 PRICE_W = 45
 OUT_W = 21
 ALPHA = 0.1
@@ -123,7 +123,7 @@ def ols_cluster(y, X, groups):
 def design(df, post_col="post", cluster_col="cluster", date_col="date"):
     # intercept + post + cluster dummies (drop first) + weekday dummies (drop first)
     cluster = pd.Categorical(df[cluster_col])
-    wd = df[date_col].dt.weekday
+    wd = D.calendar_weekday(df[date_col])
     X = [np.ones(len(df)), df[post_col].to_numpy(float)]
     for k in range(1, len(cluster.categories)):
         X.append((cluster.codes == k).astype(float))
@@ -133,8 +133,8 @@ def design(df, post_col="post", cluster_col="cluster", date_col="date"):
 
 
 # ---- official validation -------------------------------------------------
-begin = pd.Timestamp("2025-09-01")
-end = pd.Timestamp("2026-08-31")
+begin = pd.Timestamp("2024-09-01")
+end = pd.Timestamp("2025-08-31")
 dates = pd.date_range(begin, end, freq="D")
 official = schedule_frame(dates)
 
@@ -210,7 +210,7 @@ for c in sorted(panel["cluster"].unique()):
 apm = apm.merge(pd.DataFrame(hp), on=["cluster_id", "date"], how="left")
 apm["log_peak"] = np.log(apm["cluster_peak_kwh"])
 apm["cluster"] = apm["cluster_id"]
-apm["weekday"] = apm["date"].dt.weekday
+apm["weekday"] = D.calendar_weekday(apm["date"])
 
 outcomes = ["log_peak", "coincident_index", "high_price_share", "peak_hour"]
 effects = []
@@ -240,7 +240,7 @@ for T in TRANSITIONS:
         cl = pd.Categorical(win["cluster"])
         for k in range(1, len(cl.categories)):
             X.append((cl.codes == k).astype(float))
-        wd = win.date.dt.weekday
+        wd = D.calendar_weekday(win.date)
         for k in range(1, 7):
             X.append((wd == k).to_numpy(float))
         X = np.column_stack(X)

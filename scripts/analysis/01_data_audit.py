@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """01 Data audit.
 
-Documents the released aggregate, the analysis window (2025-09-01..2026-08-31),
+Documents the released aggregate, the analysis window (2024-09-01..2025-08-31),
 station coverage, the zero-fill convention for absent station-days, and runs
 every integrity assertion.  Fails loudly on any inconsistency.
 """
@@ -91,8 +91,8 @@ audit = {
         "energy_kwh": float(hw["充电量kwh"].sum()),
     },
     "excluded_edge_days": {
-        "2025-08-30": float(h.loc[h["date"] == "2025-08-30", "充电量kwh"].sum()),
-        "2025-08-31": float(h.loc[h["date"] == "2025-08-31", "充电量kwh"].sum()),
+        "2024-08-30": float(h.loc[h["date"] == "2024-08-30", "充电量kwh"].sum()),
+        "2024-08-31": float(h.loc[h["date"] == "2024-08-31", "充电量kwh"].sum()),
     },
     "convention": ("released aggregates contain only station-hours/days with at "
                    "least one order; an absent station-day means zero energy. "

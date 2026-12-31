@@ -1,0 +1,22 @@
+{
+  "calendar_phase_preserved": true,
+  "loads_identical": true,
+  "seasons_identical": true,
+  "day_types_identical": true,
+  "feature_checks": {
+    "06_conformal_calibration.py": "identical for all 7 clusters and 358 target days",
+    "14_sync_adaptive_conformal.py": "identical for all 7 clusters and 358 target days",
+    "17_twosided_interval_diagnostics.py": "identical for all 7 clusters and 358 target days",
+    "23_rank_rule_sensitivity.py": "identical for all 7 clusters and 358 target days"
+  },
+  "forecasts_trained.npz_unchanged": true,
+  "forecasts_zeroshot.npz_unchanged": true,
+  "numeric_result_tables_verified": 81,
+  "policy_scripts_checked": [
+    "24",
+    "25",
+    "26"
+  ],
+  "primary_csv_dates_and_values_changed": false,
+  "full_gpu_retraining_performed": false
+}

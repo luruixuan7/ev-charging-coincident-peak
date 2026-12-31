@@ -24,7 +24,7 @@ set_core_style()
 price = hourly_unit_price()
 load = mean_load_by_hour()
 hours = np.arange(24)
-transitions = ["2025-10-01", "2025-12-01", "2026-02-01", "2026-07-01"]
+transitions = ["2024-10-01", "2024-12-01", "2025-02-01", "2025-07-01"]
 ev = pd.read_csv(REPRO / "official_station_event_study.csv")
 if "week" in ev.columns:
     ev = ev.rename(columns={"week": "week_bin"})

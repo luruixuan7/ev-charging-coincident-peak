@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """Run the local reproduction pipeline in order (CPU only).
 
 Requires the frozen artifact results/reproduced/forecasts_trained.npz for the
